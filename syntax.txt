@@ -1,0 +1,135 @@
+VARIABLES:
+variables are keywords are specificly sized to make it easier to read
+
+these 2 are what this file can do
+var makes variables immutable
+mut makes variables mutable
+
+pblc makes variables viewable by scripts
+prvt makes variables only viewable by defining scripts
+
+temp makes variables only saved to cpu for variables that are needed quickly and shortly
+static makes variables have perm memory
+
+these 2 are what other files can do
+no means other files can do nothing with it
+rd means other files can only read to it
+wt means other files can only write to it
+bt means other files can do both
+
+s__ means signed
+u__ means unsigned
+_16, _32, _64, etc means the amount of bits
+str means string
+
+= to assign variable
+: to make variables definition
+eg x: i32 means x will be i32
+
+FUNCTIONS:
+prvt fun add_numbers(a: i32, b: i32) -> i32 {
+    rtrn a + b;
+}
+
+pblc fun process(data: rd Buffer) { ... }
+prvt fun modify(data: wt Buffer) { ... }
+
+IMPORT:
+import to import (duh)
+namespace-based
+
+files can be accessed through imports, but only "pblc rd" or "pblc bt" variables can be read and "pblc" functions can be used
+
+Example Code:
+
+nmspc Namespace.FileName;
+
+import Namespace.CoolImport;
+
+MATH:
++ is addition
+- is subtraction
+* is multipliction
+/ is division
+% is modulus
+** is power
+++ adds 1
+-- subtracts 1
++= adds amount after and sets variable to that
+-= subtracts amount after and sets variable to that
+*= multiplies by amount after and sets variable to that
+/= divides by amount after and sets variable to that
+
+LAMBDAS:
+standard quick lambdas are just hidden functions
+var add = (1, 2) -> x + y;
+
+Uses defunctionalization instead
+pblc fun boot_sequence() {
+    var base_addr: u64 = 0x09000000;
+
+    var log = () -> {
+        INSERT CODE HERE
+    };
+}
+
+PRINT:
+not built in?
+maybe extra import
+
+STRUCT:
+pblc bt struct StructureName {
+    x: s32,
+    y: s32
+}
+
+pblc rd mut temp structures: create[StructureName; 100];
+
+BOOLEANS:
+bool means boolean
+true and false
+
+CONDITIONAL:
+== means is equal to
+!= means is NOT euqal to
+> means greater than
+< means less than
+>= means greater or equal
+<= means less or equal
+
+bools only:
+and/&& means AND operator
+or/|| means OR operator
+xor/^^ means XOR operator
+nor/!| means NOR operator
+not/! means NOT operator
+
+if (x not y) {
+    prvt wt mut z bol = true;
+    rtrn 1;
+} el {
+    prvt wt mut z bol = false;
+    rtrn 0;
+}
+
+also can use "elif ()"
+
+LOOPS:
+for and wle
+for (mut i: s32, i >= 3, i++) {
+
+}
+wle (x and y) {
+
+}
+
+wle with no condition is infinite loop
+
+break stops loop
+cont skips iteration
+
+EXTRAS:
+maybe c null check and other kinds? (??, etc)
+print statement import
+memory management import?
+ternary?

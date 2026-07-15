@@ -1,0 +1,17 @@
+nmspc com.amathew4538.test;
+
+pblc bt mut temp x: u32 = 123456 as u32;
+pblc rd var static y: u32 = 123456;
+prvt no var temp z: u32 = x + y;
+pblc bt mut temp a: u64 = 9223372036854775102;
+pblc bt mut static b: str = "Hello, World!";
+prvt no var static c: bool = true;
+
+pblc fun add_numbers(a:u32, b:u32) -> u32 {
+    rtrn a + b;
+}
+
+pblc bt struct structName {
+    b: u32,
+    c: s64
+} 
